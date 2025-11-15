@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Igreja - Comunidade de Fé</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-teal-800: rgba(41, 150, 161, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+            --color-red-500-rgb: 192, 21, 47;
+            --color-red-400-rgb: 255, 84, 89;
+            --color-orange-500-rgb: 168, 75, 47;
+            --color-orange-400-rgb: 230, 129, 97;
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-error: var(--color-red-500);
+            --color-success: var(--color-teal-500);
+            --color-warning: var(--color-orange-500);
+            --color-info: var(--color-slate-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+            --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --line-height-tight: 1.2;
+            --line-height-normal: 1.5;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+            --color-gold: rgba(184, 134, 11, 1);
+            --color-gold-light: rgba(218, 165, 32, 1);
+            --color-blue-light: rgba(173, 216, 230, 0.3);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+                --color-primary-active: var(--color-teal-800);
+                --color-btn-primary-text: var(--color-slate-900);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: var(--line-height-normal);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(33, 128, 141, 0.1) 0%, rgba(50, 184, 198, 0.05) 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .hero-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text);
+            margin-bottom: 16px;
+            line-height: var(--line-height-tight);
+        }
+
+        .hero-subtitle {
+            font-size: var(--font-size-xl);
+            color: var(--color-text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-medium);
+            border: none;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+            text-decoration: none;
+            font-family: var(--font-family-base);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:active {
+            background-color: var(--color-primary-active);
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-secondary);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-secondary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .verse-container {
+            min-height: 200px;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .verse-placeholder {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-lg);
+            font-style: italic;
+        }
+
+        .verse-text {
+            font-size: var(--font-size-xl);
+            line-height: 1.8;
+            color: var(--color-text);
+            margin-bottom: 20px;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 0.6s ease-in forwards;
+        }
+
+        .verse-reference {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-primary);
+            opacity: 0;
+            animation: fadeIn 0.6s ease-in 0.2s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+            border-top: 1px solid var(--color-border);
+            margin-top: 60px;
+        }
+
+        /* Schedule Section Styles */
+        .schedule-section {
+            margin-bottom: 48px;
+            padding: 32px 24px;
+            background: linear-gradient(135deg, rgba(33, 128, 141, 0.05) 0%, rgba(50, 184, 198, 0.03) 100%);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-card-border);
+        }
+
+        .schedule-title {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text);
+            text-align: center;
+            margin-bottom: 32px;
+            line-height: var(--line-height-tight);
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .schedule-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-base);
+            padding: 20px 16px;
+            text-align: center;
+            transition: all var(--duration-normal) var(--ease-standard);
+            box-shadow: var(--shadow-md);
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+
+        .schedule-card--highlight {
+            background: linear-gradient(135deg, rgba(33, 128, 141, 0.08) 0%, rgba(50, 184, 198, 0.05) 100%);
+            border: 2px solid var(--color-primary);
+        }
+
+        .schedule-day {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text);
+            margin-bottom: 12px;
+        }
+
+        .schedule-time {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            margin-bottom: 8px;
+            font-family: var(--font-family-base);
+        }
+
+        .schedule-type {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            font-weight: var(--font-weight-medium);
+        }
+
+        @media (max-width: 600px) {
+            .schedule-section {
+                padding: 24px 16px;
+                margin-bottom: 32px;
+            }
+
+            .schedule-title {
+                font-size: var(--font-size-2xl);
+                margin-bottom: 24px;
+            }
+
+            .schedule-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .schedule-card {
+                padding: 16px 12px;
+            }
+
+            .buttons-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .verse-container {
+                padding: 24px;
+            }
+        }
+    .btn-whatsapp {
+    background-color: #25D366;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: var(--radius-base);
+    padding: 12px 22px;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    margin-top: 18px;
+    transition: filter 0.18s,var(--duration-normal) var(--ease-standard);
+    outline: none;
+    text-decoration: none;
+}
+.btn-whatsapp[disabled], .btn-whatsapp.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+    filter: grayscale(30%);
+}
+.btn-whatsapp:active {
+    filter: brightness(0.95);
+}
+.btn-whatsapp .btn-icon-whatsapp {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    display: inline-block;
+}
+@media (max-width: 600px) {
+    .btn-whatsapp {
+        width: 100%;
+        padding: 14px 0;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="hero">
+        <h1 class="hero-title">Igreja Comunidade de Fé</h1>
+        <p class="hero-subtitle">Bem-vindo à nossa comunidade de fé e amor</p>
+    </div>
+
+    <div class="container">
+        <!-- Schedule Section -->
+        <div class="schedule-section">
+            <h2 class="schedule-title">Horários dos Cultos</h2>
+            <div class="schedule-grid">
+                <div class="schedule-card">
+                    <div class="schedule-day">Segunda-feira</div>
+                    <div class="schedule-time">19:00</div>
+                    <div class="schedule-type">Reunião de Oração</div>
+                </div>
+                <div class="schedule-card">
+                    <div class="schedule-day">Terça-feira</div>
+                    <div class="schedule-time">19:00</div>
+                    <div class="schedule-type">Estudo Bíblico</div>
+                </div>
+                <div class="schedule-card">
+                    <div class="schedule-day">Quarta-feira</div>
+                    <div class="schedule-time">19:00</div>
+                    <div class="schedule-type">Culto</div>
+                </div>
+                <div class="schedule-card">
+                    <div class="schedule-day">Quinta-feira</div>
+                    <div class="schedule-time">19:00</div>
+                    <div class="schedule-type">Reunião de Oração</div>
+                </div>
+                <div class="schedule-card">
+                    <div class="schedule-day">Sexta-feira</div>
+                    <div class="schedule-time">19:00</div>
+                    <div class="schedule-type">Culto</div>
+                </div>
+                <div class="schedule-card">
+                    <div class="schedule-day">Sábado</div>
+                    <div class="schedule-time">15:00</div>
+                    <div class="schedule-type">Atividades Comunitárias</div>
+                </div>
+                <div class="schedule-card schedule-card--highlight">
+                    <div class="schedule-day">Domingo</div>
+                    <div class="schedule-time">10:00 e 19:00</div>
+                    <div class="schedule-type">Cultos</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <a href="https://www.google.com/maps/search/?api=1&query=-23.5505,-46.6333" target="_blank" class="btn btn-secondary">
+                <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                Nossa Localização
+            </a>
+            <button onclick="showVerse()" class="btn btn-primary">
+                <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+                Versículo do Dia
+            </button>
+        </div>
+
+        <div class="verse-container" id="verseContainer">
+    <p class="verse-placeholder">Clique em &quot;Versículo do Dia&quot; para receber uma palavra de inspiração</p>
+    <button id="whatsappShareBtn" class="btn-whatsapp" style="display:none;" disabled type="button">
+        <span class="btn-icon-whatsapp" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><g><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M24.41 20.93c-0.41-0.21-2.38-1.17-2.75-1.31-0.37-0.14-0.64-0.21-0.91 0.21s-1.05 1.31-1.29 1.59c-0.24 0.27-0.48 0.29-0.89 0.08-0.41-0.21-1.76-0.65-3.36-2.06-1.24-1.1-2.08-2.46-2.33-2.87-0.24-0.41-0.03-0.62 0.18-0.82 0.18-0.17 0.41-0.45 0.61-0.68s0.26-0.38 0.39-0.63c0.13-0.24 0.06-0.46-0.02-0.66-0.08-0.21-0.91-2.20-1.25-3.01-0.33-0.8-0.67-0.69-0.91-0.7-0.22 0-0.48-0.01-0.75-0.01s-0.68 0.1-1.04 0.46c-0.36 0.37-1.36 1.33-1.36 3.25 0 1.92 1.39 3.78 1.59 4.04 0.2 0.25 2.73 4.12 6.61 5.62 0.92 0.32 1.63 0.52 2.19 0.67 0.92 0.23 1.76 0.2 2.42 0.12 0.74-0.09 2.38-0.97 2.72-1.91 0.33-0.94 0.33-1.75 0.23-1.91s-0.37-0.33-0.77-0.53z" fill="#FFF"/></g></svg>
+        </span>
+        Compartilhar no WhatsApp
+    </button>
+</div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Igreja Comunidade de Fé. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const verses = [
+            // SALVAÇÃO EM JESUS CRISTO
+            { text: "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.", reference: "João 3:16" },
+            { text: "Porque, se com a tua boca confessares ao Senhor Jesus e, em teu coração, creres que Deus o ressuscitou dos mortos, serás salvo.", reference: "Romanos 10:9" },
+            { text: "Porque pela graça sois salvos, por meio da fé; e isso não vem de vós; é dom de Deus.", reference: "Efésios 2:8" },
+            { text: "Não das obras, para que ninguém se glorie.", reference: "Efésios 2:9" },
+            { text: "Porque o salário do pecado é a morte, mas o dom gratuito de Deus é a vida eterna, por Cristo Jesus, nosso Senhor.", reference: "Romanos 6:23" },
+            { text: "E não há salvação em nenhum outro, porque também debaixo do céu nenhum outro nome há, dado entre os homens, pelo qual devamos ser salvos.", reference: "Atos 4:12" },
+            { text: "Disse-lhe Jesus: Eu sou o caminho, e a verdade, e a vida. Ninguém vem ao Pai senão por mim.", reference: "João 14:6" },
+            { text: "Porque todos pecaram e destituídos estão da glória de Deus.", reference: "Romanos 3:23" },
+            { text: "Mas Deus prova o seu amor para conosco em que Cristo morreu por nós, sendo nós ainda pecadores.", reference: "Romanos 5:8" },
+            { text: "Porque Deus enviou o seu Filho ao mundo não para que condenasse o mundo, mas para que o mundo fosse salvo por ele.", reference: "João 3:17" },
+            
+            // JESUS CRISTO - RESSURREIÇÃO E VIDA
+            { text: "Sabendo que, tendo sido Cristo ressuscitado dos mortos, já não morre; a morte não mais terá domínio sobre ele.", reference: "Romanos 6:9" },
+            { text: "Pois, se cremos que Jesus morreu e ressuscitou, assim também aos que em Jesus dormem Deus os tornará a trazer com ele.", reference: "1 Tessalonicenses 4:14" },
+            { text: "Mas graças a Deus, que nos dá a vitória por nosso Senhor Jesus Cristo.", reference: "1 Coríntios 15:57" },
+            { text: "Disse-lhe Jesus: Eu sou a ressurreição e a vida; quem crê em mim, ainda que esteja morto, viverá.", reference: "João 11:25" },
+            { text: "E todo aquele que vive e crê em mim nunca morrerá. Crês tu isso?", reference: "João 11:26" },
+            { text: "Jesus Cristo é o mesmo ontem, e hoje, e eternamente.", reference: "Hebreus 13:8" },
+            { text: "Porque primeiramente vos entreguei o que também recebi: que Cristo morreu por nossos pecados, segundo as Escrituras, e que foi sepultado, e que ressuscitou ao terceiro dia, segundo as Escrituras.", reference: "1 Coríntios 15:3-4" },
+            { text: "E, se Cristo não ressuscitou, é vã a vossa fé, e ainda permaneceis nos vossos pecados.", reference: "1 Coríntios 15:17" },
+            
+            // NOVA CRIATURA EM CRISTO
+            { text: "Assim que, se alguém está em Cristo, nova criatura é: as coisas velhas já passaram; eis que tudo se fez novo.", reference: "2 Coríntios 5:17" },
+            { text: "Respondeu Jesus: Na verdade, na verdade te digo que aquele que não nascer de novo não pode ver o Reino de Deus.", reference: "João 3:3" },
+            { text: "Respondeu Jesus: Na verdade, na verdade te digo que aquele que não nascer da água e do Espírito não pode entrar no Reino de Deus.", reference: "João 3:5" },
+            { text: "O que é nascido da carne é carne, e o que é nascido do Espírito é espírito.", reference: "João 3:6" },
+            { text: "Porque somos feitura sua, criados em Cristo Jesus para as boas obras, as quais Deus preparou para que andássemos nelas.", reference: "Efésios 2:10" },
+            { text: "Mas a todos quantos o receberam deu-lhes o poder de serem feitos filhos de Deus: aos que creem no seu nome.", reference: "João 1:12" },
+            
+            // FÉ EM CRISTO
+            { text: "Para mim, o viver é Cristo, e o morrer é ganho.", reference: "Filipenses 1:21" },
+            { text: "Já estou crucificado com Cristo; e vivo, não mais eu, mas Cristo vive em mim; e a vida que agora vivo na carne vivo-a na fé do Filho de Deus, o qual me amou e se entregou a si mesmo por mim.", reference: "Gálatas 2:20" },
+            { text: "Porque não me envergonho do evangelho de Cristo, pois é o poder de Deus para salvação de todo aquele que crê, primeiro do judeu e também do grego.", reference: "Romanos 1:16" },
+            { text: "Logo, a fé é pelo ouvir, e o ouvir pela palavra de Deus.", reference: "Romanos 10:17" },
+            { text: "Ora, a fé é o firme fundamento das coisas que se esperam e a prova das coisas que se não veem.", reference: "Hebreus 11:1" },
+            { text: "Mas, sem fé, é impossível agradar-lhe, porque é necessário que aquele que se aproxima de Deus creia que ele existe e que é galardoador dos que o buscam.", reference: "Hebreus 11:6" },
+            { text: "Olhando para Jesus, autor e consumador da fé, o qual, pelo gozo que lhe estava proposto, suportou a cruz, desprezando a afronta.", reference: "Hebreus 12:2" },
+            { text: "Combati o bom combate, acabei a carreira, guardei a fé.", reference: "2 Timóteo 4:7" },
+            
+            // ARREPENDIMENTO E CONVERSÃO
+            { text: "Arrependei-vos, pois, e convertei-vos, para que sejam apagados os vossos pecados, e venham, assim, os tempos do refrigério pela presença do Senhor.", reference: "Atos 3:19" },
+            { text: "Dizendo: O tempo está cumprido, e o Reino de Deus está próximo. Arrependei-vos e crede no evangelho.", reference: "Marcos 1:15" },
+            { text: "Eu vos digo que assim haverá alegria no céu por um pecador que se arrepende, mais do que por noventa e nove justos que não necessitam de arrependimento.", reference: "Lucas 15:7" },
+            { text: "Igualmente vos digo que há alegria diante dos anjos de Deus por um pecador que se arrepende.", reference: "Lucas 15:10" },
+            { text: "Pedro, porém, lhes disse: Arrependei-vos, e cada um de vós seja batizado em nome de Jesus Cristo para perdão dos pecados, e recebereis o dom do Espírito Santo.", reference: "Atos 2:38" },
+            
+            // GRAÇA E AMOR DE DEUS
+            { text: "Nisto está o amor: não em que nós tenhamos amado a Deus, mas em que ele nos amou e enviou seu Filho para propiciação pelos nossos pecados.", reference: "1 João 4:10" },
+            { text: "Mas Deus, que é riquíssimo em misericórdia, pelo seu muito amor com que nos amou.", reference: "Efésios 2:4" },
+            { text: "Estando nós ainda mortos em nossas ofensas, nos vivificou juntamente com Cristo (pela graça sois salvos).", reference: "Efésios 2:5" },
+            { text: "E disse-me: A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza.", reference: "2 Coríntios 12:9" },
+            { text: "Porque todos pecaram e destituídos estão da glória de Deus, sendo justificados gratuitamente pela sua graça, pela redenção que há em Cristo Jesus.", reference: "Romanos 3:23-24" },
+            { text: "Porque o pecado não terá domínio sobre vós, pois não estais debaixo da lei, mas debaixo da graça.", reference: "Romanos 6:14" },
+            { text: "Mas ele dá maior graça. Portanto, diz: Deus resiste aos soberbos, mas dá graça aos humildes.", reference: "Tiago 4:6" },
+            
+            // VITÓRIA E ESPERANÇA EM CRISTO
+            { text: "Portanto, agora, nenhuma condenação há para os que estão em Cristo Jesus, que não andam segundo a carne, mas segundo o espírito.", reference: "Romanos 8:1" },
+            { text: "Se Deus é por nós, quem será contra nós?", reference: "Romanos 8:31" },
+            { text: "Aquele que nem mesmo a seu próprio Filho poupou, antes, o entregou por todos nós, como nos não dará também com ele todas as coisas?", reference: "Romanos 8:32" },
+            { text: "Porque estou certo de que nem a morte, nem a vida, nem os anjos, nem os principados, nem as potestades, nem o presente, nem o porvir, nem a altura, nem a profundidade, nem alguma outra criatura nos poderá separar do amor de Deus, que está em Cristo Jesus, nosso Senhor.", reference: "Romanos 8:38-39" },
+            { text: "Mas em todas estas coisas somos mais do que vencedores, por aquele que nos amou.", reference: "Romanos 8:37" },
+            { text: "Tudo posso naquele que me fortalece.", reference: "Filipenses 4:13" },
+            { text: "Posso todas as coisas em Cristo que me fortalece.", reference: "Filipenses 4:13" },
+            
+            // VIDA ETERNA
+            { text: "E a vida eterna é esta: que te conheçam a ti só por único Deus verdadeiro e a Jesus Cristo, a quem enviaste.", reference: "João 17:3" },
+            { text: "Quem crê no Filho tem a vida eterna; mas quem não crê no Filho não verá a vida, mas a ira de Deus sobre ele permanece.", reference: "João 3:36" },
+            { text: "Em verdade, em verdade vos digo que quem ouve a minha palavra e crê naquele que me enviou tem a vida eterna e não entrará em condenação, mas passou da morte para a vida.", reference: "João 5:24" },
+            { text: "Mas estas foram escritas para que creiais que Jesus é o Cristo, o Filho de Deus, e para que, crendo, tenhais vida em seu nome.", reference: "João 20:31" },
+            { text: "E o testemunho é este: que Deus nos deu a vida eterna; e esta vida está em seu Filho.", reference: "1 João 5:11" },
+            { text: "Quem tem o Filho tem a vida; quem não tem o Filho de Deus não tem a vida.", reference: "1 João 5:12" },
+            
+            // EVANGELHO E TESTEMUNHO
+            { text: "Portanto, ide, ensinai todas as nações, batizando-as em nome do Pai, e do Filho, e do Espírito Santo.", reference: "Mateus 28:19" },
+            { text: "E disse-lhes: Ide por todo o mundo, pregai o evangelho a toda criatura.", reference: "Marcos 16:15" },
+            { text: "Mas recebereis a virtude do Espírito Santo, que há de vir sobre vós; e ser-me-eis testemunhas tanto em Jerusalém como em toda a Judeia e Samaria e até aos confins da terra.", reference: "Atos 1:8" },
+            { text: "Como, pois, invocarão aquele em quem não creram? E como crerão naquele de quem não ouviram? E como ouvirão, se não há quem pregue?", reference: "Romanos 10:14" },
+            { text: "Antes, santificai a Cristo, como Senhor, em vosso coração; e estai sempre preparados para responder com mansidão e temor a qualquer que vos pedir a razão da esperança que há em vós.", reference: "1 Pedro 3:15" },
+            { text: "Mas vós sois a geração eleita, o sacerdócio real, a nação santa, o povo adquirido, para que anuncieis as virtudes daquele que vos chamou das trevas para a sua maravilhosa luz.", reference: "1 Pedro 2:9" },
+            
+            // JESUS COMO SENHOR E SALVADOR
+            { text: "Porque um menino nos nasceu, um filho se nos deu; e o principado está sobre os seus ombros; e o seu nome será Maravilhoso Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz.", reference: "Isaías 9:6" },
+            { text: "Mas, vindo a plenitude dos tempos, Deus enviou seu Filho, nascido de mulher, nascido sob a lei, para remir os que estavam debaixo da lei, a fim de recebermos a adoção de filhos.", reference: "Gálatas 4:4-5" },
+            { text: "O qual, sendo em forma de Deus, não teve por usurpação ser igual a Deus. Mas aniquilou-se a si mesmo, tomando a forma de servo, fazendo-se semelhante aos homens.", reference: "Filipenses 2:6-7" },
+            { text: "Porque também Cristo padeceu uma vez pelos pecados, o justo pelos injustos, para levar-nos a Deus; mortificado, na verdade, na carne, mas vivificado pelo Espírito.", reference: "1 Pedro 3:18" },
+            { text: "Mas a todos quantos o receberam deu-lhes o poder de serem feitos filhos de Deus: aos que creem no seu nome.", reference: "João 1:12" },
+            { text: "E o Verbo se fez carne e habitou entre nós, e vimos a sua glória, como a glória do Unigênito do Pai, cheio de graça e de verdade.", reference: "João 1:14" },
+            
+            // PODER DO NOME DE JESUS
+            { text: "Pelo que também Deus o exaltou soberanamente e lhe deu um nome que é sobre todo o nome, para que ao nome de Jesus se dobre todo joelho dos que estão nos céus, e na terra, e debaixo da terra.", reference: "Filipenses 2:9-10" },
+            { text: "E toda língua confesse que Jesus Cristo é o Senhor, para glória de Deus Pai.", reference: "Filipenses 2:11" },
+            { text: "E tudo quanto pedirdes em meu nome, eu o farei, para que o Pai seja glorificado no Filho.", reference: "João 14:13" },
+            { text: "Se pedirdes alguma coisa em meu nome, eu o farei.", reference: "João 14:14" },
+            { text: "E estes sinais seguirão aos que crerem: em meu nome, expulsarão demônios; falarão novas línguas.", reference: "Marcos 16:17" },
+            
+            // DISCIPULADO E SANTIFICAÇÃO
+            { text: "Ensinando-as a guardar todas as coisas que eu vos tenho mandado; e eis que eu estou convosco todos os dias, até à consumação dos séculos. Amém!", reference: "Mateus 28:20" },
+            { text: "Vinde após mim, e eu vos farei pescadores de homens.", reference: "Mateus 4:19" },
+            { text: "Se alguém quiser vir após mim, negue-se a si mesmo, tome a sua cruz e siga-me.", reference: "Mateus 16:24" },
+            { text: "Aquele que não toma a sua cruz e não segue após mim não é digno de mim.", reference: "Mateus 10:38" },
+            { text: "Segui a paz com todos e a santificação, sem a qual ninguém verá o Senhor.", reference: "Hebreus 12:14" },
+            { text: "Mas, como é santo aquele que vos chamou, sede vós também santos em toda a vossa maneira de viver.", reference: "1 Pedro 1:15" },
+            { text: "Portanto, purificai-vos das velhas influências, para que sejais nova massa, assim como estais sem fermento. Porque Cristo, nossa páscoa, foi sacrificado por nós.", reference: "1 Coríntios 5:7" },
+            
+            // ESPÍRITO SANTO
+            { text: "Mas o Consolador, o Espírito Santo, que o Pai enviará em meu nome, esse vos ensinará todas as coisas e vos fará lembrar de tudo quanto vos tenho dito.", reference: "João 14:26" },
+            { text: "Mas, quando vier aquele Espírito da verdade, ele vos guiará em toda a verdade.", reference: "João 16:13" },
+            { text: "E, porque sois filhos, Deus enviou aos nossos corações o Espírito de seu Filho, que clama: Aba, Pai.", reference: "Gálatas 4:6" },
+            { text: "Mas o fruto do Espírito é: amor, gozo, paz, longanimidade, benignidade, bondade, fé, mansidão, temperança.", reference: "Gálatas 5:22-23" },
+            { text: "E não entristeçais o Espírito Santo de Deus, no qual estais selados para o dia da redenção.", reference: "Efésios 4:30" },
+            
+            // AMOR AO PRÓXIMO E SERVIÇO
+            { text: "Ninguém tem maior amor do que este: de dar alguém a sua vida pelos seus amigos.", reference: "João 15:13" },
+            { text: "Um novo mandamento vos dou: Que vos ameis uns aos outros; como eu vos amei a vós, que também vós uns aos outros vos ameis.", reference: "João 13:34" },
+            { text: "Nisto todos conhecerão que sois meus discípulos, se vos amardes uns aos outros.", reference: "João 13:35" },
+            { text: "Levai as cargas uns dos outros e, assim, cumprireis a lei de Cristo.", reference: "Gálatas 6:2" },
+            { text: "Andai em amor, como também Cristo vos amou e se entregou a si mesmo por nós, em oferta e sacrifício a Deus, em cheiro suave.", reference: "Efésios 5:2" },
+            
+            // ORAÇÃO E COMUNHÃO
+            { text: "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.", reference: "Mateus 11:28" },
+            { text: "Tomai sobre vós o meu jugo e aprendei de mim, que sou manso e humilde de coração, e encontrareis descanso para a vossa alma.", reference: "Mateus 11:29" },
+            { text: "Porque o meu jugo é suave, e o meu fardo é leve.", reference: "Mateus 11:30" },
+            { text: "Orai sem cessar.", reference: "1 Tessalonicenses 5:17" },
+            { text: "E não nos cansemos de fazer o bem, porque a seu tempo ceifaremos, se não houvermos desfalecido.", reference: "Gálatas 6:9" },
+            
+            // PALAVRA DE DEUS
+            { text: "Toda Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção, para a educação na justiça.", reference: "2 Timóteo 3:16" },
+            { text: "Porque a Palavra de Deus é viva, e eficaz, e mais penetrante do que qualquer espada de dois gumes, e penetra até à divisão da alma, e do espírito, e das juntas e medulas, e é apta para discernir os pensamentos e intenções do coração.", reference: "Hebreus 4:12" },
+            { text: "Santifica-os na verdade; a tua palavra é a verdade.", reference: "João 17:17" },
+            { text: "O céu e a terra passarão, mas as minhas palavras não hão de passar.", reference: "Mateus 24:35" },
+            
+            // PROMESSAS DE DEUS
+            { text: "E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.", reference: "Romanos 8:28" },
+            { text: "Porque eu sei os pensamentos que penso de vós, diz o Senhor; pensamentos de paz e não de mal, para vos dar o fim que esperais.", reference: "Jeremias 29:11" },
+            { text: "Mas buscai primeiro o Reino de Deus, e a sua justiça, e todas essas coisas vos serão acrescentadas.", reference: "Mateus 6:33" },
+            { text: "Não to mandei eu? Esforça-te e tem bom ânimo; não pasmes, nem te espantes, porque o Senhor, teu Deus, é contigo por onde quer que andares.", reference: "Josué 1:9" },
+            { text: "Ora, àquele que é poderoso para fazer tudo muito mais abundantemente além daquilo que pedimos ou pensamos, segundo o poder que em nós opera.", reference: "Efésios 3:20" },
+            
+            // VITÓRIA SOBRE O PECADO E A MORTE
+            { text: "Tragada foi a morte na vitória. Onde está, ó morte, o teu aguilhão? Onde está, ó inferno, a tua vitória?", reference: "1 Coríntios 15:54-55" },
+            { text: "Ora, o aguilhão da morte é o pecado, e a força do pecado é a lei. Mas graças a Deus, que nos dá a vitória por nosso Senhor Jesus Cristo.", reference: "1 Coríntios 15:56-57" },
+            { text: "Porque Deus não nos deu o espírito de temor, mas de fortaleza, de amor e de moderação.", reference: "2 Timóteo 1:7" },
+            { text: "Não vos sobreveio tentação que não fosse humana; mas Deus é fiel e não permitirá que sejais tentados além das vossas forças; antes, com a tentação dará também o escape, para que a possais suportar.", reference: "1 Coríntios 10:13" },
+            { text: "Sujeitai-vos, pois, a Deus; resisti ao diabo, e ele fugirá de vós.", reference: "Tiago 4:7" }
+        ];
+
+        let lastVerseIndex = -1;
+
+        function showVerse() {
+    // Get references
+    const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * verses.length);
+            } while (randomIndex === lastVerseIndex && verses.length > 1);
+            
+            lastVerseIndex = randomIndex;
+            const verse = verses[randomIndex];
+            
+            const container = document.getElementById('verseContainer');
+    // Remove only the current verse and reference, keep the share button
+    container.innerHTML = `
+        <p class="verse-text">&quot;${verse.text}&quot;</p>
+        <p class="verse-reference">— ${verse.reference}</p>
+        <button id=\"whatsappShareBtn\" class=\"btn-whatsapp\" type=\"button\"><span class=\"btn-icon-whatsapp\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" width=\"22\" height=\"22\" xmlns=\"http://www.w3.org/2000/svg\"><g><circle cx=\"16\" cy=\"16\" r=\"16\" fill=\"#25D366\"/><path d=\"M24.41 20.93c-0.41-0.21-2.38-1.17-2.75-1.31-0.37-0.14-0.64-0.21-0.91 0.21s-1.05 1.31-1.29 1.59c-0.24 0.27-0.48 0.29-0.89 0.08-0.41-0.21-1.76-0.65-3.36-2.06-1.24-1.1-2.08-2.46-2.33-2.87-0.24-0.41-0.03-0.62 0.18-0.82 0.18-0.17 0.41-0.45 0.61-0.68s0.26-0.38 0.39-0.63c0.13-0.24 0.06-0.46-0.02-0.66-0.08-0.21-0.91-2.20-1.25-3.01-0.33-0.8-0.67-0.69-0.91-0.7-0.22 0-0.48-0.01-0.75-0.01s-0.68 0.1-1.04 0.46c-0.36 0.37-1.36 1.33-1.36 3.25 0 1.92 1.39 3.78 1.59 4.04 0.2 0.25 2.73 4.12 6.61 5.62 0.92 0.32 1.63 0.52 2.19 0.67 0.92 0.23 1.76 0.2 2.42 0.12 0.74-0.09 2.38-0.97 2.72-1.91 0.33-0.94 0.33-1.75 0.23-1.91s-0.37-0.33-0.77-0.53z\" fill=\"#FFF\"/></g></svg></span>Compartilhar no WhatsApp</button>
+    `;
+
+    // Re-bind the WhatsApp button (since it was replaced)
+    const btn = document.getElementById('whatsappShareBtn');
+    btn.style.display = '';
+    btn.disabled = false;
+    btn.onclick = function() {
+        const message = `Confira este versículo do dia 📖\n\n${verse.text}\n\n${verse.reference}`;
+        const encodedMsg = encodeURIComponent(message);
+        const waUrl = `https://wa.me/?text=${encodedMsg}`;
+        window.open(waUrl, '_blank');
+    };
+        }
+    </script>
+</body>
+</html>
